@@ -1,0 +1,32 @@
+# SigmaOS-timesync
+
+Time synchronization service for SigmaOS — keeps the system clock accurate using NTP-style server pools, drift tracking, and step/slew correction policies.
+
+## Features
+
+- **Server Pools**: Primary, secondary, and fallback NTP server lists
+- **Sync Scheduling**: Configurable poll interval with jitter
+- **Drift Tracking**: Measures and records clock offset per sync
+- **Correction Policies**: Step (jump) vs slew (gradual) correction
+- **Timezone Support**: IANA timezone tracking alongside UTC
+- **JSON Persistence**: State under `$XDG_STATE_HOME/sigmaos/timesync.json`
+
+## CLI
+
+```
+sigmaos-timesync status
+sigmaos-timesync servers
+sigmaos-timesync add-server <host> [pool]
+sigmaos-timesync remove-server <host>
+sigmaos-timesync sync            # force a sync cycle
+sigmaos-timesync set-interval <seconds>
+sigmaos-timesync set-timezone <iana-name>
+sigmaos-timesync set-policy <step|slew>
+sigmaos-timesync enable | disable
+sigmaos-timesync path
+```
+
+## See Also
+
+- [SigmaOS-timer](https://github.com/AaryanSinghChauhan09/SigmaOS-timer)
+- [SigmaOS-system-services](https://github.com/AaryanSinghChauhan09/SigmaOS-system-services)

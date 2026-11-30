@@ -1,0 +1,9 @@
+[component]
+name = "timesync"
+description = "Time synchronization service (NTP-style)"
+version = "0.1.0"
+license = "GPL-3.0-or-later"
+category = "system"
+provides = ["time-sync", "ntp-client"]
+depends = []
+entrypoint = "sigmaos-timesync"
