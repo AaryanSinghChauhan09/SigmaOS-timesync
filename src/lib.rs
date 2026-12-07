@@ -36,18 +36,13 @@ pub enum ServerPool {
 }
 
 /// Clock correction policy.
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Default)]
 pub enum CorrectionPolicy {
     /// Jump the clock immediately to the correct time.
+    #[default]
     Step,
     /// Gradually slew the clock toward the correct time.
     Slew,
-}
-
-impl Default for CorrectionPolicy {
-    fn default() -> Self {
-        CorrectionPolicy::Step
-    }
 }
 
 /// An NTP-style time server.
