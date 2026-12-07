@@ -191,11 +191,7 @@ impl TimesyncState {
 
     /// Lists enabled servers, preferring primary pool first.
     pub fn active_servers(&self) -> Vec<&NtpServer> {
-        let mut v: Vec<&NtpServer> = self
-            .servers
-            .values()
-            .filter(|s| s.enabled)
-            .collect();
+        let mut v: Vec<&NtpServer> = self.servers.values().filter(|s| s.enabled).collect();
         v.sort_by_key(|s| match s.pool {
             ServerPool::Primary => 0,
             ServerPool::Secondary => 1,
@@ -356,7 +352,8 @@ mod tests {
 
     #[test]
     fn test_server_stats() {
-        let mut server = NtpServer::new("ntp.example.com".to_string(), ServerPool::Primary).unwrap();
+        let mut server =
+            NtpServer::new("ntp.example.com".to_string(), ServerPool::Primary).unwrap();
         server.record_success(42);
         assert_eq!(server.sync_count, 1);
         assert_eq!(server.last_offset_ms, Some(42));
@@ -390,9 +387,15 @@ mod tests {
     #[test]
     fn test_active_servers_ordering() {
         let mut state = TimesyncState::new();
-        state.add_server(NtpServer::new("fb".to_string(), ServerPool::Fallback).unwrap()).unwrap();
-        state.add_server(NtpServer::new("pr".to_string(), ServerPool::Primary).unwrap()).unwrap();
-        state.add_server(NtpServer::new("sec".to_string(), ServerPool::Secondary).unwrap()).unwrap();
+        state
+            .add_server(NtpServer::new("fb".to_string(), ServerPool::Fallback).unwrap())
+            .unwrap();
+        state
+            .add_server(NtpServer::new("pr".to_string(), ServerPool::Primary).unwrap())
+            .unwrap();
+        state
+            .add_server(NtpServer::new("sec".to_string(), ServerPool::Secondary).unwrap())
+            .unwrap();
 
         let active = state.active_servers();
         assert_eq!(active[0].host, "pr");
@@ -403,7 +406,9 @@ mod tests {
     #[test]
     fn test_record_sync() {
         let mut state = TimesyncState::new();
-        state.add_server(NtpServer::new("ntp.example.com".to_string(), ServerPool::Primary).unwrap()).unwrap();
+        state
+            .add_server(NtpServer::new("ntp.example.com".to_string(), ServerPool::Primary).unwrap())
+            .unwrap();
         state.record_sync("ntp.example.com", 1200);
 
         assert_eq!(state.events.len(), 1);
@@ -414,7 +419,9 @@ mod tests {
     #[test]
     fn test_average_offset() {
         let mut state = TimesyncState::new();
-        state.add_server(NtpServer::new("ntp.example.com".to_string(), ServerPool::Primary).unwrap()).unwrap();
+        state
+            .add_server(NtpServer::new("ntp.example.com".to_string(), ServerPool::Primary).unwrap())
+            .unwrap();
         state.record_sync("ntp.example.com", 100);
         state.record_sync("ntp.example.com", -50);
 
@@ -427,7 +434,9 @@ mod tests {
         let temp_dir = tempdir().unwrap();
         let path = temp_dir.path().join("timesync.json");
         let mut manager = TimeSyncManager::new(path.clone()).unwrap();
-        manager.add_server("ntp.example.com".to_string(), ServerPool::Primary).unwrap();
+        manager
+            .add_server("ntp.example.com".to_string(), ServerPool::Primary)
+            .unwrap();
         manager.save().unwrap();
 
         let loaded = TimeSyncManager::new(path).unwrap();

@@ -47,19 +47,31 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 println!("  Avg |offset|: {}ms", avg);
             }
             if let Some(ev) = manager.state.last_sync_event() {
-                println!("  Last sync: {} via {} (offset {}ms, corrected: {})",
-                    ev.at, ev.server, ev.offset_ms, ev.corrected);
+                println!(
+                    "  Last sync: {} via {} (offset {}ms, corrected: {})",
+                    ev.at, ev.server, ev.offset_ms, ev.corrected
+                );
             } else {
                 println!("  Last sync: never");
             }
         }
         "servers" => {
             for s in manager.list_servers() {
-                println!("  {} [{}] enabled={} udp={} nts={} syncs={} fails={} offset={:?}",
+                println!(
+                    "  {} [{}] enabled={} udp={} nts={} syncs={} fails={} offset={:?}",
                     s.host,
-                    match s.pool { ServerPool::Primary => "primary", ServerPool::Secondary => "secondary", ServerPool::Fallback => "fallback" },
-                    s.enabled, s.supports_udp, s.supports_nts,
-                    s.sync_count, s.failure_count, s.last_offset_ms);
+                    match s.pool {
+                        ServerPool::Primary => "primary",
+                        ServerPool::Secondary => "secondary",
+                        ServerPool::Fallback => "fallback",
+                    },
+                    s.enabled,
+                    s.supports_udp,
+                    s.supports_nts,
+                    s.sync_count,
+                    s.failure_count,
+                    s.last_offset_ms
+                );
             }
         }
         "add-server" => {
@@ -140,8 +152,16 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             manager.save()?;
             println!("Policy set");
         }
-        "enable" => { manager.enable(); manager.save()?; println!("Enabled"); }
-        "disable" => { manager.disable(); manager.save()?; println!("Disabled"); }
+        "enable" => {
+            manager.enable();
+            manager.save()?;
+            println!("Enabled");
+        }
+        "disable" => {
+            manager.disable();
+            manager.save()?;
+            println!("Disabled");
+        }
         "path" => println!("{}", state_path().display()),
         _ => {
             eprintln!("Unknown command: {}", args[1]);
