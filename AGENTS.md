@@ -14,3 +14,7 @@ cargo test
 - GPL-3.0-or-later.
 - SigmaOS identity only; no upstream project references.
 - Docs live in the GitHub Wiki.
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-timesync-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
