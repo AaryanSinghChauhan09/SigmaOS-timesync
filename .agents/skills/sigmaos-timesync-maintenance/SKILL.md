@@ -1,6 +1,6 @@
 ---
 name: sigmaos-timesync-maintenance
-description: Maintain SigmaOS-timesync (system): Time synchronization service (NTP-style)
+description: "Maintain SigmaOS-timesync (system): Time synchronization service (NTP-style)"
 ---
 
 # SigmaOS-timesync Maintenance & Parity Skill
