@@ -8,7 +8,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-timesync
 - **Description:** Time synchronization service (NTP-style)
-- **Implementation:** Rust crate — 2 source file(s), ~638 LOC
+- **Implementation:** Rust — 2 source file(s), ~638 LOC + 1 shell script(s), ~77 LOC
 - **Language:** rust · **Maturity:** unknown
 - **Tests:** no `tests/` dir · **CI workflows:** 1
 - **Last commit:** docs: sync AGENTS.md skills and add missing wiki Home.md (2026-12-20)
