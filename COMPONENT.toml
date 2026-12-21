@@ -7,3 +7,6 @@ category = "system"
 provides = ["time-sync", "ntp-client"]
 depends = []
 entrypoint = "sigmaos-timesync"
+
+[maturity]
+status = "implemented"
