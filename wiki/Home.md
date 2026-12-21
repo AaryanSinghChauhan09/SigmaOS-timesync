@@ -4,7 +4,7 @@ Time synchronization service (NTP-style)
 
 ## Overview
 
-`SigmaOS-timesync` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-timesync` — Time synchronization service (NTP-style). It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
