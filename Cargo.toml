@@ -3,7 +3,7 @@ name = "sigmaos_timesync"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS component: time synchronization (NTP-style)"
+description = "Time synchronization service (NTP-style)"
 
 [lib]
 name = "sigmaos_timesync"
