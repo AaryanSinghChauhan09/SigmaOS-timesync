@@ -28,5 +28,5 @@ sigmaos-timesync path
 
 ## See Also
 
-- [SigmaOS-timer](https://github.com/AaryanSinghChauhan09/SigmaOS-timer)
-- [SigmaOS-system-services](https://github.com/AaryanSinghChauhan09/SigmaOS-system-services)
+- [SigmaOS-timer](https://github.com/AaryanSinghChauhan09/SigmaOS-timer) — SigmaOS integration for GNOME Timer: package management, config deployment, and CLI helpers.
+- [SigmaOS-system-services](https://github.com/AaryanSinghChauhan09/SigmaOS-system-services) — system-services — SysV init script catalog and status
