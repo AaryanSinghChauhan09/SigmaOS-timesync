@@ -6,7 +6,7 @@ Time synchronization service (NTP-style)
 
 SigmaOS-timesync is a SigmaOS component. **Category:** system
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-timesync`
 
 **Depends on:** (none)
 

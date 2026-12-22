@@ -8,5 +8,9 @@ provides = ["time-sync", "ntp-client"]
 depends = []
 entrypoint = "sigmaos-timesync"
 
+[contract]
+provides = ["sigmaos-timesync"]
+depends_on = []
+
 [maturity]
 status = "implemented"
