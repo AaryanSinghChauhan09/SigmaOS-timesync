@@ -26,6 +26,13 @@ sigmaos-timesync enable | disable
 sigmaos-timesync path
 ```
 
+## Build & Test
+
+```sh
+cargo build
+cargo test
+```
+
 ## See Also
 
 - [SigmaOS-timer](https://github.com/AaryanSinghChauhan09/SigmaOS-timer) — SigmaOS integration for GNOME Timer: package management, config deployment, and CLI helpers.

@@ -13,4 +13,4 @@ provides = ["sigmaos-timesync"]
 depends_on = []
 
 [maturity]
-status = "implemented"
+status = "Implemented"
