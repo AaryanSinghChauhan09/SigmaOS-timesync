@@ -5,12 +5,10 @@ version = "0.1.0"
 language = "rust"
 license = "GPL-3.0-or-later"
 category = "system"
-provides = ["time-sync", "ntp-client"]
-depends = []
 entrypoint = "sigmaos-timesync"
 
 [contract]
-provides = ["sigmaos-timesync"]
+provides = ["sigmaos-timesync", "time-sync", "ntp-client"]
 depends_on = []
 
 [maturity]
