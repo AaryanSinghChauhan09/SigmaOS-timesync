@@ -4,7 +4,7 @@ description = "Time synchronization service (NTP-style)"
 version = "0.1.0"
 language = "rust"
 license = "GPL-3.0-or-later"
-category = "system"
+category = "Storage"
 entrypoint = "sigmaos-timesync"
 
 [contract]
