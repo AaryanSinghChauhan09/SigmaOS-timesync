@@ -11,7 +11,7 @@ Apply this skill when aligning `SigmaOS-timesync` (`Init System & Service Superv
 
 - **Debian Benchmark:** Debian `systemd` / `sysvinit` / Devuan `openrc`/`runit` unit separation and `policy-rc.d` discipline
 - **Linux Mint Benchmark:** Linux Mint desktop session service readiness, non-blocking startup, and clear service diagnostics
-- **Contract:** `provides`: `sigmaos-timesync` · `depends_on`: none
+- **Contract:** `provides`: `sigmaos-timesync`, `time-sync`, `ntp-client` · `depends_on`: none
 
 ## 2. Packaging, FHS & Identity Rules
 
